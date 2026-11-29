@@ -1,0 +1,15 @@
+{
+  "name": "Soltou, Pegou",
+  "short_name": "Soltou, Pegou",
+  "description": "Entrega rápida, perto de você.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111318",
+  "theme_color": "#E8590C",
+  "lang": "pt-BR",
+  "icons": [
+    {"src": "/icone.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

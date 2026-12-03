@@ -44,6 +44,21 @@ h1 span{color:#ff5a00}
 .card h2{font-size:30px;letter-spacing:-.03em;margin:8px 0}
 .card p{line-height:1.6;margin:0;opacity:.92}
 .foot{text-align:center;padding:0 0 32px;color:#6b7e90;font-size:14px}
+
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes drive{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw))}}
+@keyframes road{to{background-position:-48px 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,0,.45)}60%{box-shadow:0 0 0 14px rgba(255,90,0,0)}}
+.tag,h1,.lead,.btns,.chips{opacity:0;animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+h1{animation-delay:.1s}.lead{animation-delay:.22s}.btns{animation-delay:.34s}.chips{animation-delay:.46s}
+.b1{animation:pulse 2.4s 1.2s infinite}
+.rd{position:relative;height:64px;overflow:hidden;margin:0 0 22px}
+.rd:before{content:"";position:absolute;left:0;right:0;bottom:12px;height:4px;background:repeating-linear-gradient(90deg,#c9d4de 0 24px,transparent 24px 48px);animation:road 1.2s linear infinite}
+.rd i{position:absolute;bottom:18px;left:0;font-style:normal;font-size:34px;line-height:1;animation:drive 9s linear infinite}
+.rd i:nth-child(2){animation-delay:-2.2s;animation-duration:11s}.rd i:nth-child(3){animation-delay:-5s;animation-duration:10s}.rd i:nth-child(4){animation-delay:-7s;animation-duration:13s}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.on{opacity:1;transform:none}
+.veh div,.card{transition:transform .25s,box-shadow .25s}.veh div:hover,.card:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(16,32,46,.14)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tag,h1,.lead,.btns,.chips,.rv{opacity:1;transform:none}}
 @media(max-width:760px){
 .veh{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}
 .veh div{padding:16px}.veh b{font-size:18px}
@@ -62,7 +77,8 @@ h1 span{color:#ff5a00}
 <p class="lead">Aqui só tem frete: fretes exclusivos, sem encomenda de cliente final. Empresas e autônomos publicam o serviço e profissionais de moto, carro, utilitário e caminhão pegam o que cabe na rota.</p>
 <div class="btns"><a class="btn b1" href="/entrar/">Quero soltar fretes</a><a class="btn b2" href="/entrar/">Quero pegar fretes</a></div></div>
 <div class="chips"><span class="d">100% fretes</span><span>Só empresas e autônomos</span><span>Moto · Carro · Utilitário · Caminhão</span></div>
-<div class="veh"><div><b>Moto</b><small>Entregas e documentos</small></div><div><b>Carro</b><small>Pacotes e malotes</small></div><div><b>Utilitário</b><small>Fiorino, van e baú</small></div><div><b>Caminhão</b><small>3/4, toco e carreta</small></div></div>
-<div class="two"><div class="card c1"><small>QUEM SOLTA</small><h2>Empresas e autônomos</h2><p>Publique o frete com origem, destino, veículo e valor. Receba propostas de profissionais verificados.</p></div><div class="card c2"><small>QUEM PEGA</small><h2>Motoristas e motoboys</h2><p>Veja os fretes perto de você, escolha os que valem a rota e acompanhe o que tem a receber.</p></div></div>
+<div class="rd" aria-hidden="true"><i>🏍️</i><i>🚗</i><i>🚐</i><i>🚚</i></div><div class="veh rv"><div><b>Moto</b><small>Entregas e documentos</small></div><div><b>Carro</b><small>Pacotes e malotes</small></div><div><b>Utilitário</b><small>Fiorino, van e baú</small></div><div><b>Caminhão</b><small>3/4, toco e carreta</small></div></div>
+<div class="two rv"><div class="card c1"><small>QUEM SOLTA</small><h2>Empresas e autônomos</h2><p>Publique o frete com origem, destino, veículo e valor. Receba propostas de profissionais verificados.</p></div><div class="card c2"><small>QUEM PEGA</small><h2>Motoristas e motoboys</h2><p>Veja os fretes perto de você, escolha os que valem a rota e acompanhe o que tem a receber.</p></div></div>
 <div class="foot">Soltou, Pegou Fretes Exclusivos</div>
-</div></body></html>
+</div><script>if("IntersectionObserver"in window){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll(".rv").forEach(function(n){o.observe(n)})}else document.querySelectorAll(".rv").forEach(function(n){n.classList.add("on")});</script>
+</body></html>

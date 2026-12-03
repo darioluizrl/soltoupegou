@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Soltou, Pegou</title><link rel="icon" href="/icone.png"><link rel="apple-touch-icon" href="/icone.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Soltou, Pegou"><meta name="theme-color" content="#E8590C">
+<style>body{margin:0;background:#16181d;color:#fff;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}</style></head>
+<body><div style="text-align:center"><img src="/icone.png" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px">Abrindo o Soltou, Pegou…</div>
+<script>
+/* soltoupegou.com.br: carrega sempre a versão mais nova do sistema publicado no GitHub Pages,
+   mantendo o endereço soltoupegou.com.br na barra do navegador. */
+var ORIGEM = "https://darioluizrl.github.io/rlmotoboy/megaentregas/";
+function reserva(){ location.replace(ORIGEM + location.search + location.hash); }
+fetch(ORIGEM + "index.html?t=" + Date.now(), {cache:"no-store"})
+  .then(function(r){ if(!r.ok) throw 0; return r.text(); })
+  .then(function(h){
+    var CASA = location.origin + "/";
+    h = h.replace(/<head([^>]*)>/i, '<head$1><base href="' + ORIGEM + '"><link rel="manifest" href="' + CASA + 'manifest.webmanifest"><link rel="apple-touch-icon" href="' + CASA + 'icone.png">');
+    document.open(); document.write(h); document.close();
+  })
+  .catch(reserva);
+</script></body></html>

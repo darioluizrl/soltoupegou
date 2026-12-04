@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acompanhe a sua entrega</title><meta name="robots" content="noindex"><link rel="icon" href="/icone.png"><meta name="theme-color" content="#E8590C">
+<style>body{margin:0;display:grid;place-items:center;min-height:100vh;font-family:system-ui,sans-serif;color:#10202e;background:#f5f7f9}</style></head>
+<body><div>Abrindo o acompanhamento…</div>
+<script>
+/* Página do cliente no endereço do Soltou, Pegou (soltoupegou.com.br/rastreio/?de=nome-do-remetente&v=…&e=…).
+   Carrega o rastreio oficial sem trocar o endereço da barra, então a atualização do sistema vale sozinha aqui também. */
+(function(){
+  var U="https://darioluizrl.github.io/rlmotoboy/megaentregas/rastreio/";
+  fetch(U,{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(h){
+    document.open(); document.write(h); document.close();
+  }).catch(function(){ location.replace(U+location.search+location.hash); });
+})();
+</script></body></html>

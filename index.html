@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Soltou, Pegou — Fretes exclusivos para empresas e autônomos</title>
-<meta name="description" content="Plataforma exclusiva de fretes: empresas e autônomos soltam o serviço e profissionais de moto, carro, utilitário e caminhão pegam.">
+<title>Soltou, Pegou — O frete do grupo, num app só pra isso</title>
+<meta name="description" content="Pra quem solta e pega frete nos grupos de WhatsApp. Publique o frete, veja os fretes perto de você e acompanhe ao vivo. Não é app para consumidor final.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://soltoupegou.com.br/">
+<meta property="og:title" content="Soltou, Pegou — O frete do grupo, num app só pra isso">
+<meta property="og:description" content="Pra quem solta e pega frete nos grupos de WhatsApp. Publique o frete, veja os fretes perto de você e acompanhe ao vivo.">
+<meta property="og:image" content="https://soltoupegou.com.br/icone-512.png">
 <link rel="icon" href="/icone.png"><link rel="apple-touch-icon" href="/icone.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#E8590C">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>
 /* App instalado, app Android (WebView) ou link com dados (recuperar senha, convite, rastreio) vão direto ao sistema; visitantes veem a página inicial. */
 (function(){var p=/[?&](v|t)=|access_token|type=|code=/.test(location.search+location.hash);var app=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone||/; wv\)|SoltouPegouApp/.test(navigator.userAgent);if(p||app||location.search||location.hash.length>1)location.replace("/entrar/"+location.search+location.hash);})();
@@ -16,6 +21,8 @@
 body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#10202e;background:#fff}
 a{color:inherit;text-decoration:none}
 .w{max-width:1240px;margin:0 auto;padding:0 24px}
+.faixa{background:#10202e;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:11px 16px}
+.faixa b{color:#ff8a4c}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
 .brand img{width:36px;height:36px;border-radius:9px}
@@ -24,27 +31,53 @@ a{color:inherit;text-decoration:none}
 .nb a{padding:11px 20px;border-radius:12px;border:1px solid #d9e1e8;font-weight:700;font-size:14px}
 .nb a.o{background:#ff5a00;border-color:#ff5a00;color:#fff}
 .tag{display:inline-block;padding:7px 14px;border-radius:999px;background:#fff0e6;color:#c2410c;font-weight:700;font-size:13px}
-.hero{padding:44px 0 32px}
+.hero{padding:40px 0 28px}
 h1{font-size:clamp(38px,7vw,72px);line-height:1;font-weight:800;letter-spacing:-.045em;margin:16px 0;max-width:900px}
 h1 span{color:#ff5a00}
-.lead{font-size:clamp(17px,2.2vw,20px);line-height:1.6;color:#475a6b;max-width:640px;margin:0 0 26px}
+.lead{font-size:clamp(17px,2.2vw,20px);line-height:1.6;color:#475a6b;max-width:680px;margin:0 0 26px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:18px 30px;border-radius:14px;font-weight:800;font-size:17px}
-.b3{background:#fff;color:#10202e;border:2px solid #d9e1e8}.b1{background:#ff5a00;color:#fff}.b2{background:#10202e;color:#fff}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;padding:16px 28px;border-radius:14px;font-weight:800;font-size:17px;line-height:1.25}
+.btn small{font-weight:600;font-size:12px;opacity:.85}
+.b3{background:#fff;color:#10202e;border:2px solid #d9e1e8}.b1{background:#ff5a00;color:#fff}.b2{background:#10202e;color:#fff}.bw{background:#25d366;color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0 26px}
 .chips span{padding:10px 18px;border-radius:999px;background:#f4f7fa;border:1px solid #dfe7ee;font-weight:700;font-size:14px}
 .chips span.d{background:#10202e;color:#fff;border-color:#10202e}
 .veh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:#f4f7fa;border-radius:26px;padding:20px}
 .veh div{background:#fff;border:1px solid #dfe7ee;border-radius:20px;padding:24px}
 .veh b{font-size:22px;display:block}.veh small{color:#5d7083;font-size:14px;display:block;margin-top:6px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:36px 0}
-.card{border-radius:24px;padding:36px}
+.sec{padding:64px 0 0}
+.kick{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ff5a00}
+h2{font-size:clamp(29px,4vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin:10px 0 26px}
+.cmp,.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.col{border-radius:24px;padding:28px 30px}
+.col.g{background:#f4f7fa;border:1px solid #dfe7ee}
+.col.a{background:#ff5a00;color:#fff}
+.col h3{font-size:20px;margin:0 0 16px}
+.col ul,.box ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.col li{display:flex;gap:12px;font-size:16px;line-height:1.4;font-weight:600}
+.col.g li{color:#475a6b}
+.col li i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800}
+.col.g li i{background:#dde3ea;color:#7a8595}
+.col.a li i{background:#fff;color:#ff5a00}
+.card{border-radius:24px;padding:34px}
 .c1{background:#10202e;color:#fff}.c2{background:#ff5a00;color:#fff}
 .card small{font-weight:800;font-size:13px;opacity:.8}
-.card h2{font-size:30px;letter-spacing:-.03em;margin:8px 0}
-.card p{line-height:1.6;margin:0;opacity:.92}
-.foot{text-align:center;padding:0 0 32px;color:#6b7e90;font-size:14px}
-
+.card h3{font-size:26px;letter-spacing:-.02em;margin:8px 0 18px}
+.card ol{list-style:none;counter-reset:n;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card li{counter-increment:n;display:flex;gap:12px;font-size:16px;line-height:1.45;font-weight:600}
+.card li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:800;font-size:14px}
+.pq{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.box{border-radius:24px;padding:28px 30px;border:1.5px solid}
+.box.sim{border-color:#b7e4c7;background:#f1fbf4}.box.nao{border-color:#f5c2c0;background:#fef4f3}
+.box h3{font-size:20px;margin:0 0 14px}
+.box li{font-size:16px;line-height:1.4;font-weight:600;color:#475a6b;display:flex;gap:10px}
+.box.sim li::before{content:"✓";color:#16a34a;font-weight:800}.box.nao li::before{content:"✕";color:#dc2626;font-weight:800}
+.final{margin:64px 0 0;background:#10202e;color:#fff;border-radius:28px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.final h2{margin:0 0 10px}
+.final p{color:#c9d1dc;font-size:17px;line-height:1.5;max-width:520px;margin:0}
+.final .btns{flex-direction:column;min-width:300px}
+.final .btn{align-items:center;text-align:center}
+.foot{text-align:center;padding:40px 0 32px;color:#6b7e90;font-size:14px}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes drive{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw))}}
 @keyframes road{to{background-position:-48px 0}}
@@ -60,25 +93,69 @@ h1{animation-delay:.1s}.lead{animation-delay:.22s}.btns{animation-delay:.34s}.ch
 .veh div,.card{transition:transform .25s,box-shadow .25s}.veh div:hover,.card:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(16,32,46,.14)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tag,h1,.lead,.btns,.chips,.rv{opacity:1;transform:none}}
 @media(max-width:760px){
+.faixa{font-size:13px}
 .veh{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}
 .veh div{padding:16px}.veh b{font-size:18px}
-.two{grid-template-columns:1fr;padding:24px 0}
-.card{padding:26px}.card h2{font-size:25px}
-.btn{padding:16px 22px;font-size:16px;flex:1 1 100%;text-align:center}
-.hero{padding:28px 0 20px}.chips span{padding:8px 14px;font-size:13px}
+.cmp,.two,.pq{grid-template-columns:1fr}
+.card,.col,.box{padding:26px}.card h3{font-size:23px}
+.btn{padding:15px 22px;font-size:16px;flex:1 1 100%}
+.hero{padding:26px 0 20px}.chips span{padding:8px 14px;font-size:13px}
+.sec{padding-top:48px}
+.final{flex-direction:column;align-items:stretch;padding:30px 24px}.final .btns{min-width:0}
 }
 </style>
 </head>
 <body>
+<div class="faixa" id="faixa-dez">Em testes: <b>grátis em dezembro</b>. Usar o app não custa nada.</div>
 <div class="w">
-<div class="nav"><div class="brand"><img src="/icone.png" alt=""><div>Soltou, Pegou <span>Fretes Exclusivos</span></div></div><div class="nb"><a href="/baixar/">Baixar app</a><a href="/entrar/">Entrar</a><a class="o" href="/entrar/">Cadastrar</a></div></div>
-<div class="hero"><span class="tag">Plataforma exclusiva de fretes · para empresas e autônomos</span>
-<h1>Solte o frete. <span>Quem leva já está aqui.</span></h1>
-<p class="lead">Aqui só tem frete: fretes exclusivos, sem encomenda de cliente final. Empresas e autônomos publicam o serviço e profissionais de moto, carro, utilitário e caminhão pegam o que cabe na rota.</p>
-<div class="btns"><a class="btn b1" href="/entrar/">Quero soltar fretes</a><a class="btn b2" href="/entrar/">Quero pegar fretes</a><a class="btn b3" href="/baixar/">⬇ Baixar o app (Android)</a></div></div>
-<div class="chips"><span class="d">100% fretes</span><span>Só empresas e autônomos</span><span>Moto · Carro · Utilitário · Caminhão</span></div>
-<div class="rd" aria-hidden="true"><i>🏍️</i><i>🚗</i><i>🚐</i><i>🚚</i></div><div class="veh rv"><div><b>Moto</b><small>Entregas e documentos</small></div><div><b>Carro</b><small>Pacotes e malotes</small></div><div><b>Utilitário</b><small>Fiorino, van e baú</small></div><div><b>Caminhão</b><small>3/4, toco e carreta</small></div></div>
-<div class="two rv"><div class="card c1"><small>QUEM SOLTA</small><h2>Empresas e autônomos</h2><p>Publique o frete com origem, destino, veículo e valor. Receba propostas de profissionais verificados.</p></div><div class="card c2"><small>QUEM PEGA</small><h2>Motoristas e motoboys</h2><p>Veja os fretes perto de você, escolha os que valem a rota e acompanhe o que tem a receber.</p></div></div>
-<div class="foot">Soltou, Pegou Fretes Exclusivos</div>
-</div><script>if("IntersectionObserver"in window){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll(".rv").forEach(function(n){o.observe(n)})}else document.querySelectorAll(".rv").forEach(function(n){n.classList.add("on")});</script>
+<div class="nav"><div class="brand"><img src="/icone.png" alt=""><div>Soltou, Pegou <span>App de fretes</span></div></div><div class="nb"><a href="/baixar/">Baixar app</a><a href="/entrar/">Entrar</a><a class="o" href="/entrar/">Cadastrar</a></div></div>
+<div class="hero"><span class="tag">Só para quem trabalha com frete · não atendemos cliente final</span>
+<h1>O frete do grupo, <span>agora num app só pra isso.</span></h1>
+<p class="lead">Empresas e autônomos soltam o serviço com origem, destino, veículo e valor. Motoboys e motoristas veem os fretes perto deles e pegam o que cabe na rota. Nada de frete perdido no meio das mensagens do grupo.</p>
+<div class="btns"><a class="btn b1" href="/entrar/"><small>Sou empresa ou autônomo</small>Soltar fretes</a><a class="btn b2" href="/entrar/"><small>Sou motoboy ou motorista</small>Pegar fretes</a><a class="btn b3" href="/baixar/">⬇ Baixar o app grátis (Android)</a></div></div>
+<div class="chips"><span class="d">Só frete, sem conversa paralela</span><span>Profissionais verificados</span><span>Moto · Carro · Utilitário · Caminhão</span></div>
+<div class="rd" aria-hidden="true"><i>🏍️</i><i>🚗</i><i>🚐</i><i>🚚</i></div><div class="veh rv"><div><b>Moto</b><small>Documentos, malotes e pequenas cargas</small></div><div><b>Carro</b><small>Volumes e malotes</small></div><div><b>Utilitário</b><small>Fiorino, van e baú</small></div><div><b>Caminhão</b><small>3/4, toco e carreta</small></div></div>
+
+<div class="sec rv"><div class="kick">Do grupo para o app</div><h2>Tudo que você faz no grupo, sem a bagunça do grupo</h2>
+<div class="cmp"><div class="col g"><h3>No grupo de WhatsApp</h3><ul>
+<li><i>✕</i>O frete some no meio de centenas de mensagens</li>
+<li><i>✕</i>Você não sabe quem está pegando</li>
+<li><i>✕</i>Todo mundo vê tudo, de qualquer lugar</li>
+<li><i>✕</i>Depois que o motoboy sai, você fica no escuro</li>
+<li><i>✕</i>O combinado se mistura com o resto do grupo</li></ul></div>
+<div class="col a"><h3>No Soltou, Pegou</h3><ul>
+<li><i>✓</i>Cada frete organizado com origem, destino, veículo e valor</li>
+<li><i>✓</i>Só profissionais cadastrados com documentos e aprovados</li>
+<li><i>✓</i>Quem pega vê os fretes perto de onde está</li>
+<li><i>✓</i>Acompanhe ao vivo, com foto na retirada e na entrega</li>
+<li><i>✓</i>Um chat só para cada frete</li></ul></div></div></div>
+
+<div class="sec rv"><div class="kick">Como funciona</div><h2>Dois lados, um app</h2>
+<div class="two"><div class="card c1"><small>QUEM SOLTA</small><h3>Empresas e autônomos que enviam serviços</h3><ol>
+<li>Solte o frete com origem, destino, veículo e valor, como faria no grupo.</li>
+<li>Receba propostas de profissionais verificados.</li>
+<li>Acompanhe a entrega ao vivo pelo app.</li></ol></div>
+<div class="card c2"><small>QUEM PEGA</small><h3>Motoboys e motoristas que fazem frete</h3><ol>
+<li>Cadastre-se com seus documentos e seu veículo.</li>
+<li>Veja os fretes perto de você, sem ficar caçando no grupo.</li>
+<li>Pegue os que valem a rota e acompanhe o que tem a receber.</li></ol></div></div></div>
+
+<div class="sec rv"><div class="kick">Para quem é</div><h2>Feito para quem vive de frete</h2>
+<div class="pq"><div class="box sim"><h3>É para</h3><ul>
+<li>Quem solta ou pega frete em grupos de WhatsApp</li>
+<li>Empresas e autônomos que enviam serviços de entrega e frete</li>
+<li>Motoboys, motoristas e transportadores que fazem frete</li></ul></div>
+<div class="box nao"><h3>Não é para</h3><ul>
+<li>Pedir comida, mercado ou encomenda como consumidor</li>
+<li>Pessoa física que quer mandar uma encomenda</li></ul></div></div></div>
+
+<div class="final rv" id="final-dez"><div><h2>Tá num grupo de frete? Chama a galera.</h2>
+<p>Em dezembro o app é grátis. Mande o link pro seu grupo e teste junto com quem já solta e pega frete com você.</p></div>
+<div class="btns"><a class="btn b1" href="/baixar/">⬇ Baixar o app grátis (Android)</a><a class="btn bw" href="https://wa.me/?text=Pessoal%2C%20t%C3%B4%20testando%20o%20Soltou%2C%20Pegou%2C%20um%20app%20s%C3%B3%20de%20fretes%20pra%20quem%20solta%20e%20pega.%20Em%20dezembro%20%C3%A9%20gr%C3%A1tis%3A%20https%3A//soltoupegou.com.br" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></div>
+
+<div class="foot">Soltou, Pegou · App de fretes</div>
+</div>
+<script>/* A faixa e a chamada de dezembro somem sozinhas a partir de 1º de janeiro de 2027. */
+if(new Date()>=new Date("2027-01-01T00:00:00-03:00")){["faixa-dez","final-dez"].forEach(function(i){var n=document.getElementById(i);if(n)n.remove();});}</script>
+<script>if("IntersectionObserver"in window){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll(".rv").forEach(function(n){o.observe(n)})}else document.querySelectorAll(".rv").forEach(function(n){n.classList.add("on")});</script>
 </body></html>

@@ -158,4 +158,5 @@ h1{animation-delay:.1s}.lead{animation-delay:.22s}.btns{animation-delay:.34s}.ch
 <script>/* A faixa e a chamada de dezembro somem sozinhas a partir de 1º de janeiro de 2027. */
 if(new Date()>=new Date("2027-01-01T00:00:00-03:00")){["faixa-dez","final-dez"].forEach(function(i){var n=document.getElementById(i);if(n)n.remove();});}</script>
 <script>if("IntersectionObserver"in window){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll(".rv").forEach(function(n){o.observe(n)})}else document.querySelectorAll(".rv").forEach(function(n){n.classList.add("on")});</script>
+<script src="/aviso-app.js" defer></script>
 </body></html>

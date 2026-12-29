@@ -1,0 +1,52 @@
+name: Copiar o APK mais novo para soltoupegou.com.br
+
+# O APK é gerado no repositório rlmotoboy (workflow apk.yml), que grava download/soltoupegou.apk
+# e download/versao.json. Este workflow traz essa versão para cá, para que o endereço antigo
+# soltoupegou.com.br/soltoupegou.apk (links já enviados) também entregue sempre o app mais novo.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-espelho
+  cancel-in-progress: false
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pegar a versão publicada no rlmotoboy (direto do Git, sem cache de CDN)
+        uses: actions/checkout@v4
+        with:
+          repository: darioluizrl/rlmotoboy
+          ref: main
+          path: origem
+          sparse-checkout: download
+          sparse-checkout-cone-mode: true
+
+      - name: Copiar se for versão mais nova
+        run: |
+          NOVA=$(jq -r '.versao // empty' origem/download/versao.json)
+          ATUAL=$(jq -r '.versao // empty' versao.json 2>/dev/null || true)
+          echo "No rlmotoboy: $NOVA · aqui: ${ATUAL:-nenhuma}"
+          [[ "$NOVA" =~ ^[0-9]+(\.[0-9]+)*$ ]] || { echo "::error::versao.json do rlmotoboy sem versão válida"; exit 1; }
+          if [ -n "$ATUAL" ] && [ "$(printf '%s\n%s\n' "$ATUAL" "$NOVA" | sort -V | tail -1)" = "$ATUAL" ]; then
+            echo "Já está na versão mais nova."; exit 0
+          fi
+          APK=origem/download/soltoupegou.apk
+          TAM=$(stat -c %s "$APK")
+          [ "$TAM" -gt 500000 ] || { echo "::error::APK pequeno demais ($TAM bytes), não copio"; exit 1; }
+          unzip -l "$APK" | grep -q AndroidManifest.xml || { echo "::error::Arquivo não parece um APK"; exit 1; }
+          cp "$APK" soltoupegou.apk
+          cp origem/download/versao.json versao.json
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add soltoupegou.apk versao.json
+          git commit -m "APK Soltou, Pegou $NOVA (copiado do rlmotoboy)"
+          git pull --rebase origin main && git push

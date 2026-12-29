@@ -13,6 +13,9 @@ fetch(ORIGEM + "index.html?t=" + Date.now(), {cache:"no-store"})
   .then(function(h){
     var CASA = location.origin + "/";
     h = h.replace(/<head([^>]*)>/i, '<head$1><base href="' + ORIGEM + '"><link rel="manifest" href="' + CASA + 'manifest.webmanifest"><link rel="apple-touch-icon" href="' + CASA + 'icone.png">');
+    /* celular Android no navegador: aviso para abrir ou baixar o app (aviso-app.js) */
+    var AV = '<script src="' + CASA + 'aviso-app.js?t=' + Date.now() + '"><\/script>', fim = h.toLowerCase().lastIndexOf("</body>");
+    h = fim < 0 ? h + AV : h.slice(0, fim) + AV + h.slice(fim);
     document.open(); document.write(h); document.close();
   })
   .catch(reserva);
